@@ -1,0 +1,46 @@
+## Author : Sebastian Ayala
+## Mail : sebastianayala720@gmail.com
+## Github : @Sebas-Ayala
+## https://github.com/Sebas-Ayala
+
+# 1. Inicialización del Buffer de Color 
+Window.SetBackgroundTopColor (0.0862745, 0.0862745, 0.0862745);
+Window.SetBackgroundBottomColor (0.0862745, 0.0862745, 0.0862745);
+
+# 2. Configuración Universal de Pantalla
+screen_w = Window.GetWidth(0);
+screen_h = Window.GetHeight(0);
+total_frames = 124;  # Ajustado a la cantidad real de imágenes
+
+# 3. Carga y Escalado Dinámico
+# Esto garantiza que se vea a pantalla completa en CUALQUIER monitor
+for (i = 0; i < total_frames; i++) {
+  frieren_image[i] = Image("frieren-" + i + ".png");
+  frieren_image[i] = frieren_image[i].Scale(screen_w, screen_h);
+}
+
+frieren_sprite = Sprite();
+
+# 4. Posicionamiento (Calculado para seguridad)
+frieren_sprite.SetX(screen_w / 2 - frieren_image[0].GetWidth() / 2);
+frieren_sprite.SetY(screen_h / 2 - frieren_image[0].GetHeight() / 2);
+
+# 5. Configuración de Velocidad y Animación
+paso = 4;        # Ajusta aquí: 1 es rápido, 6 es lento
+frame_actual = 0;
+contador_paso = 0;
+
+fun refresh_callback () {
+    # 1. Mostrar frame actual
+    frieren_sprite.SetImage(frieren_image[frame_actual]);
+
+    # 2. Lógica de temporizador manual 
+    contador_paso++;
+
+    if (contador_paso >= paso) {
+        frame_actual = (frame_actual + 1) % total_frames;
+        contador_paso = 0;
+    }
+}
+
+Plymouth.SetRefreshFunction (refresh_callback);

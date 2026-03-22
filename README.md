@@ -1,6 +1,7 @@
 Frieren Plymouth Theme
 
 Este es un tema animado para Plymouth inspirado en Frieren: Beyond Journey's End. Está optimizado para Arch Linux con Kernel Zen, garantizando un arranque fluido a pantalla completa.
+
 🚀 Características
 
     124 Frames: Animación de alta densidad para una transición cinematográfica.
